@@ -118,7 +118,7 @@ Nada de esto llega al aula este curso. Lo que sí está disponible es el **marco
 
 <div class="nota nota--prevision">
 
-El Consejo debe examinar y adoptar las dos Recomendaciones. Los resultados de aprendizaje y las orientaciones de evaluación sobre alfabetización en IA están previstos para 2027 y el piloto del certificado, para el curso 2027/28. Actualizaré esta entrada cuando haya textos aprobados o detalles del certificado.
+El Consejo debe examinar y adoptar las dos Recomendaciones. La Comisión presentó el paquete a los ministros de Educación el 19 de noviembre de 2026 como punto informativo, sin debate ni decisión; en esa misma reunión se aprobaron unas conclusiones sobre competencias para interactuar con la IA, que reseño en [Qué han acordado los ministros de Educación de la UE sobre la IA](/articulos/conclusiones-consejo-ue-ia-profesorado-competencias-2026/). Los resultados de aprendizaje y las orientaciones de evaluación sobre alfabetización en IA están previstos para 2027 y el piloto del certificado, para el curso 2027/28. Actualizaré esta entrada cuando haya textos aprobados o detalles del certificado.
 
 </div>
 
