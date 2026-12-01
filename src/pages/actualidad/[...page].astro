@@ -7,28 +7,28 @@ import { getArticulos } from '@/utils/contenido';
 import { POR_PAGINA, conPagina } from '@/utils/paginas';
 
 export const getStaticPaths = (async ({ paginate }) =>
-  paginate(await getArticulos('actualidad'), { pageSize: POR_PAGINA })) satisfies GetStaticPaths;
+  paginate(await getArticulos(['actualidad', 'opinion']), { pageSize: POR_PAGINA })) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
-const titulo = conPagina('Actualidad de la IA educativa', page.currentPage);
+const titulo = conPagina('Actualidad y opinión sobre IA educativa', page.currentPage);
 const vacia = page.total === 0;
 ---
 
 <Base
   titulo={titulo}
-  descripcion="Noticias y análisis sobre IA en educación: modelos, herramientas y normativa, con fecha, fuentes enlazadas y separación clara entre hechos, opinión y previsiones."
-  migas={[{ nombre: 'Actualidad', href: '/actualidad/' }]}
+  descripcion={conPagina('Noticias, análisis y artículos de opinión sobre IA en educación, con fecha, fuentes enlazadas y separación clara entre hechos, opinión y previsiones.', page.currentPage)}
+  migas={[{ nombre: 'Actualidad y opinión', href: '/actualidad/' }]}
   noindex={vacia}
 >
   <div class="contenedor">
     <CabeceraPagina
       titulo={titulo}
-      antetitulo="Actualidad"
-      entradilla="Solo novedades con repercusión real en el aula. Cada pieza indica su fecha, enlaza a la fuente original y separa los hechos comprobados de la opinión y las previsiones."
+      antetitulo="Actualidad y opinión"
+      entradilla="Novedades con repercusión real en el aula y textos de opinión firmados por el autor. Cada pieza lleva su rótulo: las de actualidad indican la fecha, enlazan a la fuente original y separan los hechos de las previsiones; las de opinión argumentan y se apoyan en fuentes cuando afirman hechos."
     />
     {
       vacia ? (
-        <p class="aviso">Todavía no hay piezas de actualidad publicadas.</p>
+        <p class="aviso">Todavía no hay piezas de actualidad ni de opinión publicadas.</p>
       ) : (
         <Listado page={page} />
       )

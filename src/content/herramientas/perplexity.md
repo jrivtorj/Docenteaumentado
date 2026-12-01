@@ -26,6 +26,7 @@ precio:
 fechaVerificacion: 2026-10-12
 etiquetas: [perplexity, búsqueda, fuentes, verificación]
 temas: [alfabetizacion-digital-pensamiento-critico]
+necesidadesDocentes: [alfabetizacion-ia]
 estado: publicado
 ---
 

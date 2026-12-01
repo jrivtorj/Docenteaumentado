@@ -26,6 +26,7 @@ precio:
 fechaVerificacion: 2026-10-12
 etiquetas: [canva, diseño, infografías, presentaciones]
 temas: [ia-para-docentes]
+necesidadesDocentes: [inclusion-dua]
 estado: publicado
 ---
 

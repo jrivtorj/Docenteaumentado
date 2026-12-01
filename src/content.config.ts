@@ -115,6 +115,8 @@ const herramientas = defineCollection({
     fechaVerificacion: z.coerce.date(),
     etiquetas: z.array(z.string()).default([]),
     temas: z.array(reference('temas')).default([]),
+    /** Problemas docentes que ayuda a resolver (la primera es la principal). Vacío si no encaja en ninguno. */
+    necesidadesDocentes: z.array(z.enum(claves(NECESIDADES_DOCENTES))).max(3).default([]),
     estado,
     seo,
   }),

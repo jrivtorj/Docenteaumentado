@@ -29,6 +29,7 @@ precio:
 fechaVerificacion: 2026-10-12
 etiquetas: [gemini, google, asistente, workspace]
 temas: [ia-para-docentes]
+necesidadesDocentes: [programacion, inclusion-dua]
 estado: publicado
 ---
 

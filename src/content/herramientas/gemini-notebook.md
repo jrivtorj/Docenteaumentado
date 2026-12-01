@@ -31,6 +31,7 @@ precio:
 fechaVerificacion: 2026-10-12
 etiquetas: [notebooklm, gemini notebook, fuentes, citas, google, cuestionarios]
 temas: [ia-para-docentes, evaluacion-rubricas-ia, alfabetizacion-digital-pensamiento-critico]
+necesidadesDocentes: [evaluacion]
 estado: publicado
 ---
 

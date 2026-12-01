@@ -1,7 +1,7 @@
 ---
 /** Rejilla con las seis necesidades docentes, su descripción y cuántos recursos reúne cada una. */
 import { NECESIDADES_DOCENTES, type NecesidadDocente } from '@/data/taxonomias';
-import { getArticulos, getPrompts, urlNecesidad } from '@/utils/contenido';
+import { getArticulos, getHerramientas, getPrompts, urlNecesidad } from '@/utils/contenido';
 
 interface Props {
   /** Nivel de encabezado de cada tarjeta (2 en /necesidades/, 3 dentro de una sección). */
@@ -9,14 +9,15 @@ interface Props {
 }
 const { nivel = 3 } = Astro.props;
 const H = `h${nivel}` as const;
-const [articulos, prompts] = await Promise.all([getArticulos(), getPrompts()]);
+const [articulos, prompts, herramientas] = await Promise.all([getArticulos(), getPrompts(), getHerramientas()]);
 const necesidades = (Object.keys(NECESIDADES_DOCENTES) as NecesidadDocente[])
   .map((id) => ({
     id,
     ...NECESIDADES_DOCENTES[id],
     total:
       articulos.filter((a) => a.data.necesidadesDocentes.includes(id)).length +
-      prompts.filter((p) => p.data.necesidadesDocentes.includes(id)).length,
+      prompts.filter((p) => p.data.necesidadesDocentes.includes(id)).length +
+      herramientas.filter((h) => h.data.necesidadesDocentes.includes(id)).length,
   }))
   .filter((n) => n.total > 0);
 ---

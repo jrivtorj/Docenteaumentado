@@ -1,0 +1,61 @@
+---
+/**
+ * Enlace contextual al curso propio (plan de mejoras, 01-12-2026).
+ * Solo se muestra en contenidos cuya necesidad principal es Programación o Evaluación,
+ * siempre rotulado como producto propio de pago y con los módulos gratuitos por delante.
+ */
+import { CURSO, cursoEnPreventa } from '@/data/sitio';
+import { fechaLarga } from '@/utils/fechas';
+import type { NecesidadDocente } from '@/data/taxonomias';
+
+interface Props {
+  /** Necesidades del contenido; cuenta la primera (la principal). */
+  necesidades: readonly NecesidadDocente[];
+}
+const NECESIDADES_CURSO: readonly NecesidadDocente[] = ['programacion', 'evaluacion'];
+const principal = Astro.props.necesidades[0];
+const mostrar = principal !== undefined && NECESIDADES_CURSO.includes(principal);
+const enfoque =
+  principal === 'evaluacion'
+    ? 'Si quieres llevar esto a tus propias rúbricas y a la evaluación por criterios'
+    : 'Si quieres llevar esto a tus propias situaciones de aprendizaje';
+const preventa = cursoEnPreventa();
+---
+
+{
+  mostrar && (
+    <aside class="contenedor aviso-curso" aria-labelledby="t-aviso-curso">
+      <div class="aviso-curso__caja">
+        <p class="antetitulo">Curso online · producto propio de pago</p>
+        <h2 id="t-aviso-curso">{CURSO.nombre}</h2>
+        <p>
+          {enfoque}, este es el curso del autor de la web. Los módulos 0 y 1 son gratuitos; del 2 al 6, de pago.
+          {preventa ? ` La venta abre el ${fechaLarga(CURSO.apertura)}.` : ''} No es una formación homologada.
+        </p>
+        <p>
+          <a class="enlace-flecha" href="/formacion/#curso-online">
+            Qué incluye y cómo se hace
+          </a>
+        </p>
+      </div>
+    </aside>
+  )
+}
+
+<style>
+  .aviso-curso {
+    margin-top: var(--e-8);
+  }
+  .aviso-curso__caja {
+    display: grid;
+    gap: var(--e-3);
+    padding: var(--e-5);
+    border: 1px solid var(--c-borde);
+    border-left: 3px solid var(--c-acento);
+    border-radius: var(--radio);
+    background: var(--c-superficie);
+  }
+  .aviso-curso h2 {
+    font-size: var(--t-xl);
+  }
+</style>

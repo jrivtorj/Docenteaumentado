@@ -19,7 +19,7 @@ export interface EnlaceNav {
 
 /**
  * Menú principal (auditoría de navegación, 01-12-2026): una entrada por la clasificación
- * principal (necesidades) y cuatro por formato. Opinión, Laboratorio, Desde mi aula y Formación siguen
+ * principal (necesidades) y cuatro por formato. Desde el 01-12-2026 Opinión va dentro de «Actualidad y opinión». Opinión, Laboratorio, Desde mi aula y Formación siguen
  * existiendo y se enlazan desde el pie, la portada y las páginas de sección.
  */
 export const NAV_PRINCIPAL: EnlaceNav[] = [
@@ -27,7 +27,7 @@ export const NAV_PRINCIPAL: EnlaceNav[] = [
   { href: '/ia-en-el-aula/', texto: 'Guías' },
   { href: '/prompts/', texto: 'Prompts' },
   { href: '/herramientas/', texto: 'Herramientas' },
-  { href: '/actualidad/', texto: 'Actualidad' },
+  { href: '/actualidad/', texto: 'Actualidad y opinión' },
   { href: '/sobre-el-autor/', texto: 'El proyecto' },
 ];
 
@@ -39,7 +39,6 @@ export const NAV_PIE: { titulo: string; enlaces: EnlaceNav[] }[] = [
       { href: '/ia-en-el-aula/', texto: 'Tutoriales y guías' },
       { href: '/prompts/', texto: 'Biblioteca de prompts' },
       { href: '/herramientas/', texto: 'Herramientas de IA' },
-      { href: '/opinion/', texto: 'Opinión' },
       { href: '/laboratorio/', texto: 'Laboratorio' },
     ],
   },

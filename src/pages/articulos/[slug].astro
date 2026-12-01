@@ -7,6 +7,7 @@ import Fuentes from '@/components/Fuentes.astro';
 import CajaAutor from '@/components/CajaAutor.astro';
 import TarjetaArticulo from '@/components/TarjetaArticulo.astro';
 import TarjetaPrompt from '@/components/TarjetaPrompt.astro';
+import AvisoCurso from '@/components/AvisoCurso.astro';
 import { TIPOS_ARTICULO, NIVELES_EVIDENCIA } from '@/data/taxonomias';
 import { NECESIDADES_DOCENTES } from '@/data/taxonomias';
 import { getArticulos, getPrompts, relacionados, tiempoLectura, urlArticulo, urlNecesidad, type Articulo } from '@/utils/contenido';
@@ -31,14 +32,16 @@ const evidencia = data.evidencia ? NIVELES_EVIDENCIA[data.evidencia] : undefined
 const seccion = {
   guia: { nombre: 'IA en el aula', href: '/ia-en-el-aula/' },
   tutorial: { nombre: 'IA en el aula', href: '/ia-en-el-aula/' },
-  opinion: { nombre: 'Opinión', href: '/opinion/' },
-  actualidad: { nombre: 'Actualidad', href: '/actualidad/' },
+  opinion: { nombre: 'Actualidad y opinión', href: '/actualidad/' },
+  actualidad: { nombre: 'Actualidad y opinión', href: '/actualidad/' },
   laboratorio: { nombre: 'Laboratorio', href: '/laboratorio/' },
   experiencia: { nombre: 'Desde mi aula', href: '/desde-mi-aula/' },
 }[data.tipo];
 const vecinos = relacionados(articulo, todos);
 const prompts = (await getPrompts()).filter((p) => p.data.relacionados.some((r) => r.id === articulo.id)).slice(0, 3);
 const ruta = urlArticulo(articulo);
+// El enlace al curso solo va en contenidos prácticos: nunca en actualidad ni en opinión.
+const conCurso = ['guia', 'tutorial', 'laboratorio', 'experiencia'].includes(data.tipo);
 const tipoSchema = data.tipo === 'opinion' ? 'OpinionNewsArticle' : data.tipo === 'tutorial' ? 'TechArticle' : 'Article';
 ---
 
@@ -146,6 +149,8 @@ const tipoSchema = data.tipo === 'opinion' ? 'OpinionNewsArticle' : data.tipo ==
       </section>
     )
   }
+
+  {conCurso && <AvisoCurso necesidades={data.necesidadesDocentes} />}
 
   {
     vecinos.length > 0 && (
