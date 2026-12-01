@@ -17,16 +17,18 @@ export interface EnlaceNav {
   texto: string;
 }
 
+/**
+ * Menú principal (auditoría de navegación, 01-12-2026): una entrada por la clasificación
+ * principal (necesidades) y cuatro por formato. Opinión, Laboratorio, Desde mi aula y Formación siguen
+ * existiendo y se enlazan desde el pie, la portada y las páginas de sección.
+ */
 export const NAV_PRINCIPAL: EnlaceNav[] = [
-  { href: '/actualidad/', texto: 'Actualidad' },
-  { href: '/ia-en-el-aula/', texto: 'IA en el aula' },
+  { href: '/necesidades/', texto: 'Por necesidad' },
+  { href: '/ia-en-el-aula/', texto: 'Guías' },
   { href: '/prompts/', texto: 'Prompts' },
   { href: '/herramientas/', texto: 'Herramientas' },
-  { href: '/laboratorio/', texto: 'Laboratorio' },
-  { href: '/desde-mi-aula/', texto: 'Desde mi aula' },
-  { href: '/opinion/', texto: 'Opinión' },
-  { href: '/formacion/', texto: 'Formación' },
-  { href: '/sobre-el-autor/', texto: 'Sobre el autor' },
+  { href: '/actualidad/', texto: 'Actualidad' },
+  { href: '/sobre-el-autor/', texto: 'El proyecto' },
 ];
 
 export const NAV_PIE: { titulo: string; enlaces: EnlaceNav[] }[] = [
@@ -37,7 +39,8 @@ export const NAV_PIE: { titulo: string; enlaces: EnlaceNav[] }[] = [
       { href: '/ia-en-el-aula/', texto: 'Tutoriales y guías' },
       { href: '/prompts/', texto: 'Biblioteca de prompts' },
       { href: '/herramientas/', texto: 'Herramientas de IA' },
-      { href: '/temas/', texto: 'Temas' },
+      { href: '/opinion/', texto: 'Opinión' },
+      { href: '/laboratorio/', texto: 'Laboratorio' },
     ],
   },
   {

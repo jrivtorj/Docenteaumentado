@@ -9,7 +9,7 @@ import TarjetaArticulo from '@/components/TarjetaArticulo.astro';
 import TarjetaPrompt from '@/components/TarjetaPrompt.astro';
 import { TIPOS_ARTICULO, NIVELES_EVIDENCIA } from '@/data/taxonomias';
 import { NECESIDADES_DOCENTES } from '@/data/taxonomias';
-import { getArticulos, getPrompts, relacionados, tiempoLectura, urlArticulo, urlTema, urlNecesidad, type Articulo } from '@/utils/contenido';
+import { getArticulos, getPrompts, relacionados, tiempoLectura, urlArticulo, urlNecesidad, type Articulo } from '@/utils/contenido';
 import { fechaISO, fechaLarga } from '@/utils/fechas';
 import { articulo as ldArticulo } from '@/utils/jsonld';
 
@@ -26,7 +26,6 @@ const { articulo, todos } = Astro.props;
 const { data } = articulo;
 const { Content, headings } = await render(articulo);
 const autor = await getEntry(data.autor);
-const temas = await getEntries(data.temas);
 const tipo = TIPOS_ARTICULO[data.tipo];
 const evidencia = data.evidencia ? NIVELES_EVIDENCIA[data.evidencia] : undefined;
 const seccion = {
@@ -126,18 +125,6 @@ const tipoSchema = data.tipo === 'opinion' ? 'OpinionNewsArticle' : data.tipo ==
             {data.necesidadesDocentes.map((id) => (
               <a class="etiqueta etiqueta--acento" href={urlNecesidad(id)}>
                 {NECESIDADES_DOCENTES[id].nombre}
-              </a>
-            ))}
-          </p>
-        )
-      }
-      {
-        temas.length > 0 && (
-          <p class="articulo__temas">
-            <span class="meta">Temas:</span>
-            {temas.map((t) => (
-              <a class="etiqueta etiqueta--acento" href={urlTema(t.id)}>
-                {t.data.nombre}
               </a>
             ))}
           </p>

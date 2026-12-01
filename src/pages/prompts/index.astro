@@ -3,14 +3,14 @@ import Base from '@/layouts/Base.astro';
 import CabeceraPagina from '@/components/CabeceraPagina.astro';
 import Filtros from '@/components/Filtros.astro';
 import TarjetaPrompt from '@/components/TarjetaPrompt.astro';
-import { ETAPAS, TAREAS_DOCENTES } from '@/data/taxonomias';
+import { ETAPAS, NECESIDADES_DOCENTES } from '@/data/taxonomias';
 import { getHerramientas, getPrompts } from '@/utils/contenido';
 import { LICENCIA_PROMPTS } from '@/data/sitio';
 
 const prompts = await getPrompts();
 const herramientas = await getHerramientas();
 const usadas = new Set(prompts.flatMap((p) => p.data.herramientas.map((h) => h.id)));
-const tareasUsadas = new Set(prompts.map((p) => p.data.tarea));
+const necesidadesUsadas = new Set(prompts.flatMap((p) => p.data.necesidadesDocentes));
 ---
 
 <Base
@@ -39,12 +39,13 @@ const tareasUsadas = new Set(prompts.map((p) => p.data.tarea));
       placeholder="rúbrica, química, diversidad…"
       grupos={[
         {
-          nombre: 'tarea',
-          etiqueta: 'Tarea docente',
-          atributo: 'tarea',
-          opciones: Object.entries(TAREAS_DOCENTES)
-            .filter(([k]) => tareasUsadas.has(k as keyof typeof TAREAS_DOCENTES))
-            .map(([valor, texto]) => ({ valor, texto })),
+          nombre: 'necesidad',
+          etiqueta: 'Necesidad docente',
+          atributo: 'necesidades',
+          modo: 'token',
+          opciones: Object.entries(NECESIDADES_DOCENTES)
+            .filter(([k]) => necesidadesUsadas.has(k as keyof typeof NECESIDADES_DOCENTES))
+            .map(([valor, n]) => ({ valor, texto: n.nombre })),
         },
         {
           nombre: 'etapa',

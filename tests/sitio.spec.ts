@@ -99,11 +99,11 @@ test.describe('Biblioteca de prompts', () => {
     expect(total).toBeGreaterThanOrEqual(12);
     await expect(page.locator('[data-contador]')).toHaveText(`${total} resultados`);
 
-    await page.selectOption('#filtro-tarea', 'evaluacion');
+    await page.selectOption('#filtro-necesidad', 'evaluacion');
     const trasTarea = await page.locator('#lista-prompts [data-filtrable]:visible').count();
     expect(trasTarea).toBeGreaterThan(0);
     expect(trasTarea).toBeLessThan(total);
-    await expect(page).toHaveURL(/tarea=evaluacion/);
+    await expect(page).toHaveURL(/necesidad=evaluacion/);
 
     await page.selectOption('#filtro-etapa', 'fp');
     await expect(page).toHaveURL(/etapa=fp/);
@@ -230,8 +230,8 @@ test.describe('Formularios', () => {
     await expect(page.getByRole('button', { name: 'Solicitar información' })).toBeEnabled();
     await expect(page.locator('form.solicitud')).toHaveAttribute('action', /^https:\/\/formspree\.io\/f\//);
     await expect(page.locator('form.solicitud input[name="_subject"]')).toHaveValue(/Solicitud de formación/);
-    // En móvil el menú está cerrado: se comprueba el enlace en el DOM, no en el árbol accesible.
-    await expect(page.locator('#nav-principal a[href="/formacion/"]')).toHaveText('Formación');
+    // Desde la simplificación de la navegación (01-12-2026), Formación sale del menú principal y se enlaza desde el pie.
+    await expect(page.locator('footer.pie a[href="/formacion/"]')).toHaveText('Formación y curso online');
   });
 
   test('la propuesta de colaboración está activa, lleva asunto propio y se enlaza desde el pie y la privacidad', async ({ page }) => {

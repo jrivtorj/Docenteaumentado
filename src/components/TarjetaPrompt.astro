@@ -16,7 +16,7 @@ const texto = normalizar([data.titulo, data.descripcion, data.finalidad, ...data
 <article
   class="tarjeta-p"
   data-filtrable
-  data-tarea={data.tarea}
+  data-necesidades={data.necesidadesDocentes.join(' ')}
   data-etapas={data.etapas.join(' ')}
   data-herramientas={herramientas.join(' ')}
   data-texto={texto}

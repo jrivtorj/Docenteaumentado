@@ -1,67 +1,91 @@
 ---
 import Base from '@/layouts/Base.astro';
 import TarjetaArticulo from '@/components/TarjetaArticulo.astro';
-import TarjetaHerramienta from '@/components/TarjetaHerramienta.astro';
-import TarjetaPrompt from '@/components/TarjetaPrompt.astro';
-import Newsletter from '@/components/Newsletter.astro';
-import Icono from '@/components/Icono.astro';
 import TarjetasNecesidades from '@/components/TarjetasNecesidades.astro';
 import { getEntry } from 'astro:content';
 import { CURSO, SITIO, cursoEnPreventa } from '@/data/sitio';
 import { fechaLarga } from '@/utils/fechas';
-import { getArticulos, getHerramientas, getPrompts } from '@/utils/contenido';
+import { getArticulos, tiempoLectura } from '@/utils/contenido';
 import { organizacionYSitio } from '@/utils/jsonld';
 
-// Herramientas que se muestran en portada (editar a voluntad).
-const DESTACADAS = ['gemini-notebook', 'claude', 'chatgpt'];
+/**
+ * Ruta guiada «Empieza aquí» (auditoría de navegación, 01-12-2026).
+ * Cuatro pasos en orden: entender, pedir bien, usar algo revisado y ver un flujo real.
+ */
+const RUTA = [
+  { id: 'que-es-la-ia-generativa-para-docentes', accion: 'Entiende qué hace (y qué no) la IA generativa' },
+  { id: 'como-escribir-prompts-para-docentes', accion: 'Aprende a pedirle las cosas bien' },
+  { prompt: 'rubrica-analitica-criterios-evaluacion', accion: 'Prueba un prompt ya revisado con tu propio grupo' },
+  { id: 'metodo-trabajo-ia-de-la-programacion-al-cuaderno', accion: 'Mira cómo encaja en un curso real, de la programación al cuaderno' },
+];
 const todos = await getArticulos();
-const editoriales = todos.filter((a) => a.data.tipo !== 'opinion' && a.data.tipo !== 'tutorial');
-const destacados = editoriales.filter((a) => a.data.destacado).slice(0, 3);
-const idsDestacados = new Set(destacados.map((a) => a.id));
-const recientes = editoriales.filter((a) => !idsDestacados.has(a.id)).slice(0, 3);
-const tutoriales = todos.filter((a) => a.data.tipo === 'tutorial').slice(0, 3);
-const opinion = todos.filter((a) => a.data.tipo === 'opinion').slice(0, 3);
-const herramientas = (await getHerramientas()).filter((h) => DESTACADAS.includes(h.id));
-const prompts = await getPrompts();
-const promptsMuestra = prompts.slice(0, 3);
+const porId = new Map(todos.map((a) => [a.id, a]));
+const pasos = await Promise.all(
+  RUTA.map(async (r) => {
+    if ('prompt' in r) {
+      const p = await getEntry('prompts', r.prompt!);
+      return p && { accion: r.accion, titulo: p.data.titulo, href: `/prompts/${p.id}/`, meta: 'Prompt de la biblioteca' };
+    }
+    const a = porId.get(r.id!);
+    return a && { accion: r.accion, titulo: a.data.titulo, href: `/articulos/${a.id}/`, meta: `${tiempoLectura(a)} min de lectura` };
+  }),
+).then((l) => l.filter(Boolean) as { accion: string; titulo: string; href: string; meta: string }[]);
+const recientes = todos.filter((a) => !RUTA.some((r) => r.id === a.id)).slice(0, 3);
 const autor = await getEntry('autores', SITIO.autorPrincipal);
 const preventa = cursoEnPreventa();
 ---
 
 <Base titulo={SITIO.nombre} descripcion={SITIO.descripcion} jsonLd={[organizacionYSitio(Astro.site!)]}>
   <section class="hero">
-    <div class="contenedor hero__rejilla">
-      <div>
-        <p class="antetitulo">Inteligencia artificial aplicada a la enseñanza</p>
-        <h1 class="hero__titulo">
-          La inteligencia artificial no sustituye al docente. <span>Amplía lo que un buen docente puede hacer.</span>
-        </h1>
-        <p class="entradilla hero__entradilla">
-          Tutoriales aplicados, prompts probados y análisis críticos para profesorado de Secundaria, Bachillerato y FP.
-          Sin promesas mágicas: con criterio pedagógico y fuentes verificables.
-        </p>
-        <div class="hero__acciones">
-          <a class="boton" href="/prompts/"><Icono nombre="prompt" /> Biblioteca de prompts</a>
-          <a class="boton boton--secundario" href="/ia-en-el-aula/">Tutoriales para el aula</a>
-        </div>
+    <div class="contenedor">
+      <p class="antetitulo">IA para profesorado de Secundaria, Bachillerato y FP</p>
+      <h1 class="hero__titulo">
+        La inteligencia artificial no sustituye al docente. <span>Amplía lo que un buen docente puede hacer.</span>
+      </h1>
+      <p class="entradilla hero__entradilla">
+        Guías, prompts revisados y análisis críticos, con fuentes verificables y sin promesas mágicas. El criterio
+        sigue siendo tuyo.
+      </p>
+      <div class="hero__acciones">
+        <a class="boton" href="#empieza">Empieza aquí</a>
+        <a class="boton boton--secundario" href="#necesidades">Busco algo concreto</a>
       </div>
-      <aside class="hero__principios" aria-label="Principios editoriales">
-        <h2 class="visualmente-oculto">Principios</h2>
-        <ol>
-          <li><strong>El criterio es tuyo.</strong> La IA propone; el docente decide, revisa y firma.</li>
-          <li><strong>Aplicado.</strong> Cada texto termina en algo que puedes usar mañana en clase.</li>
-          <li><strong>Verificable.</strong> Fuentes primarias, fechas visibles y dudas declaradas.</li>
-          <li><strong>Independiente.</strong> Sin enlaces de afiliación ni contenido patrocinado.</li>
-        </ol>
-      </aside>
     </div>
   </section>
 
-  <section class="seccion" aria-labelledby="t-necesidades">
+  <section class="seccion" id="empieza" aria-labelledby="t-empieza">
     <div class="contenedor">
       <div class="cabecera-seccion">
         <div>
-          <p class="antetitulo">Por necesidad docente</p>
+          <p class="antetitulo">¿Primera vez por aquí?</p>
+          <h2 id="t-empieza">Empieza aquí: cuatro pasos</h2>
+        </div>
+      </div>
+      <ol class="ruta">
+        {
+          pasos.map((p) => (
+            <li>
+              <p class="ruta__accion">{p.accion}</p>
+              <h3 class="ruta__titulo">
+                <a href={p.href}>{p.titulo}</a>
+              </h3>
+              <p class="meta">{p.meta}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="meta ruta__nota">
+        Antes o después, lee el <a href="/manifiesto/">manifiesto</a>: qué se publica aquí, cómo se verifica y qué
+        significa cada nivel de evidencia.
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion seccion--suave" id="necesidades" aria-labelledby="t-necesidades">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <div>
+          <p class="antetitulo">Si ya sabes lo que buscas</p>
           <h2 id="t-necesidades">¿Qué necesitas resolver?</h2>
         </div>
         <a class="enlace-flecha" href="/necesidades/">Ver todas las necesidades</a>
@@ -70,47 +94,15 @@ const preventa = cursoEnPreventa();
     </div>
   </section>
 
-  <section class="seccion seccion--suave" aria-labelledby="t-prompts">
-    <div class="contenedor">
-      <div class="cabecera-seccion">
-        <div>
-          <p class="antetitulo">Biblioteca</p>
-          <h2 id="t-prompts">{prompts.length} prompts docentes listos para adaptar</h2>
-        </div>
-        <a class="enlace-flecha" href="/prompts/">Ver la biblioteca completa</a>
-      </div>
-      <div class="rejilla">
-        {promptsMuestra.map((p) => <TarjetaPrompt prompt={p} />)}
-      </div>
-    </div>
-  </section>
-
-  {
-    destacados.length > 0 && (
-      <section class="seccion" aria-labelledby="t-destacados">
-        <div class="contenedor">
-          <div class="cabecera-seccion">
-            <h2 id="t-destacados">Para empezar</h2>
-            <a class="enlace-flecha" href="/articulos/">
-              Todos los artículos
-            </a>
-          </div>
-          <div class="rejilla">
-            {destacados.map((a) => (
-              <TarjetaArticulo articulo={a} variante="destacada" />
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
-
   {
     recientes.length > 0 && (
       <section class="seccion" aria-labelledby="t-recientes">
         <div class="contenedor">
           <div class="cabecera-seccion">
-            <h2 id="t-recientes">Publicado recientemente</h2>
+            <h2 id="t-recientes">Lo último</h2>
+            <a class="enlace-flecha" href="/articulos/">
+              Todos los artículos
+            </a>
           </div>
           <div class="rejilla">
             {recientes.map((a) => (
@@ -122,63 +114,7 @@ const preventa = cursoEnPreventa();
     )
   }
 
-  <section class="seccion seccion--suave" aria-labelledby="t-tutoriales">
-    <div class="contenedor">
-      <div class="cabecera-seccion">
-        <div>
-          <p class="antetitulo">IA en el aula</p>
-          <h2 id="t-tutoriales">Tutoriales paso a paso</h2>
-        </div>
-        <a class="enlace-flecha" href="/ia-en-el-aula/">Todos los tutoriales</a>
-      </div>
-      <div class="rejilla">
-        {tutoriales.map((a) => <TarjetaArticulo articulo={a} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion" aria-labelledby="t-herramientas">
-    <div class="contenedor">
-      <div class="cabecera-seccion">
-        <div>
-          <p class="antetitulo">Catálogo</p>
-          <h2 id="t-herramientas">Herramientas analizadas</h2>
-        </div>
-        <a class="enlace-flecha" href="/herramientas/">Ver el catálogo</a>
-      </div>
-      <p class="meta nota-catalogo">
-        Fichas con usos, limitaciones y precio comprobado en la web oficial, con fecha de verificación.
-      </p>
-      <div class="rejilla">
-        {herramientas.map((h) => <TarjetaHerramienta herramienta={h} />)}
-      </div>
-    </div>
-  </section>
-
-  {
-    opinion.length > 0 && (
-      <section class="seccion seccion--suave" aria-labelledby="t-opinion">
-        <div class="contenedor">
-          <div class="cabecera-seccion">
-            <div>
-              <p class="antetitulo">Opinión</p>
-              <h2 id="t-opinion">Para pensar antes de usar</h2>
-            </div>
-            <a class="enlace-flecha" href="/opinion/">
-              Más opinión
-            </a>
-          </div>
-          <div class="rejilla">
-            {opinion.map((a) => (
-              <TarjetaArticulo articulo={a} />
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  <section class="seccion" aria-labelledby="t-curso">
+  <section class="seccion seccion--suave" aria-labelledby="t-curso">
     <div class="contenedor">
      <div class="curso">
       <div>
@@ -198,12 +134,6 @@ const preventa = cursoEnPreventa();
     </div>
   </section>
 
-  <div class="seccion">
-    <div class="contenedor">
-      <Newsletter />
-    </div>
-  </div>
-
   <section class="seccion proyecto" aria-labelledby="t-proyecto">
     <div class="contenedor proyecto__rejilla">
       <div>
@@ -211,11 +141,6 @@ const preventa = cursoEnPreventa();
         <h2 id="t-proyecto">Escrito desde el aula, no desde el marketing</h2>
       </div>
       <div class="pila">
-        <p>
-          <strong>{SITIO.nombre}</strong> nace para ayudar al profesorado a comprender y usar la inteligencia artificial
-          al preparar clases, diseñar recursos y evaluar, con una regla fija: la IA amplía las capacidades del docente,
-          no sustituye su criterio pedagógico.
-        </p>
         {
           autor && (
             <p>
@@ -229,6 +154,46 @@ const preventa = cursoEnPreventa();
 </Base>
 
 <style>
+  .ruta {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: paso;
+    display: grid;
+    gap: var(--e-4);
+  }
+  @media (min-width: 56rem) {
+    .ruta {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .ruta li {
+    counter-increment: paso;
+    border: 1px solid var(--c-borde);
+    border-top: 3px solid var(--c-acento);
+    border-radius: var(--radio);
+    padding: var(--e-4);
+    display: grid;
+    align-content: start;
+    gap: var(--e-2);
+  }
+  .ruta__accion {
+    font-size: var(--t-sm);
+    color: var(--c-texto-2);
+  }
+  .ruta__accion::before {
+    content: 'Paso ' counter(paso) ' · ';
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    color: var(--c-acento);
+  }
+  .ruta__titulo {
+    font-size: var(--t-lg);
+    line-height: 1.3;
+  }
+  .ruta__nota {
+    margin-top: var(--e-5);
+  }
   .curso {
     display: grid;
     gap: var(--e-4);
@@ -256,7 +221,7 @@ const preventa = cursoEnPreventa();
   }
   @media (min-width: 64rem) {
     .hero {
-      padding-block: var(--e-8);
+      padding-block: var(--e-7);
     }
     .hero__rejilla {
       grid-template-columns: 1.7fr 1fr;

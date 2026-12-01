@@ -6,7 +6,7 @@ import Icono from '@/components/Icono.astro';
 import TarjetaHerramienta from '@/components/TarjetaHerramienta.astro';
 import TarjetaPrompt from '@/components/TarjetaPrompt.astro';
 import { CATEGORIAS_HERRAMIENTA, MODALIDADES_PRECIO } from '@/data/taxonomias';
-import { getHerramientas, getPrompts, urlHerramienta, urlTema, type Herramienta } from '@/utils/contenido';
+import { getHerramientas, getPrompts, urlHerramienta, type Herramienta } from '@/utils/contenido';
 import { fechaISO, fechaLarga } from '@/utils/fechas';
 
 export const getStaticPaths = (async () => {
@@ -21,7 +21,6 @@ interface Props {
 const { herramienta, todas } = Astro.props;
 const { data } = herramienta;
 const { Content } = await render(herramienta);
-const temas = await getEntries(data.temas);
 const prompts = (await getPrompts()).filter((p) => p.data.herramientas.some((h) => h.id === herramienta.id)).slice(0, 3);
 const similares = todas
   .filter((h) => h.id !== herramienta.id && h.data.categorias.some((c) => data.categorias.includes(c)))
@@ -116,17 +115,6 @@ const dominio = new URL(data.urlOficial).hostname.replace(/^www\./, '');
       <Content />
     </div>
 
-    {
-      temas.length > 0 && (
-        <p class="temas">
-          {temas.map((t) => (
-            <a class="etiqueta etiqueta--acento" href={urlTema(t.id)}>
-              {t.data.nombre}
-            </a>
-          ))}
-        </p>
-      )
-    }
   </article>
 
   {
