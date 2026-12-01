@@ -27,6 +27,7 @@ precio:
 fechaVerificacion: 2026-10-12
 etiquetas: [rúbricas, cuestionarios, retroalimentación, plataforma docente]
 temas: [evaluacion-rubricas-ia]
+necesidadesDocentes: [evaluacion, inclusion-dua]
 estado: publicado
 ---
 

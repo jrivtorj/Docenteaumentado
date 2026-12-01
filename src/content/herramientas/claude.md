@@ -30,6 +30,7 @@ precio:
 fechaVerificacion: 2026-10-12
 etiquetas: [claude, asistente, anthropic, documentos largos]
 temas: [claude-en-educacion, ia-para-docentes]
+necesidadesDocentes: [programacion, evaluacion]
 estado: publicado
 ---
 

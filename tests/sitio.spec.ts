@@ -16,7 +16,6 @@ const PRINCIPALES = [
   '/prompts/',
   '/herramientas/',
   '/laboratorio/',
-  '/opinion/',
   '/desde-mi-aula/',
   '/sobre-el-autor/',
   '/manifiesto/',

@@ -96,9 +96,9 @@ npm run dev               # http://localhost:4321
 | URL | Contenido |
 |---|---|
 | `/` | Inicio |
-| `/actualidad/` | Noticias y análisis (`tipo: actualidad`) |
+| `/actualidad/` | Actualidad y opinión (`tipo: actualidad` y `tipo: opinion`) |
 | `/ia-en-el-aula/` | Tutoriales y guías |
-| `/opinion/` | Opinión |
+| `/opinion/` | Redirige (301) a `/actualidad/` desde el 01-12-2026 |
 | `/laboratorio/` | Experimentos y recursos interactivos; incluye `/laboratorio/constructor-de-prompts/` |
 | `/articulos/` y `/articulos/<slug>/` | Archivo paginado y cada artículo |
 | `/prompts/` y `/prompts/<slug>/` | Biblioteca con filtros y cada prompt |

@@ -30,6 +30,7 @@ precio:
 fechaVerificacion: 2026-10-12
 etiquetas: [chatgpt, asistente, redacción, openai]
 temas: [chatgpt-para-profesores, ia-para-docentes]
+necesidadesDocentes: [programacion, evaluacion, inclusion-dua]
 estado: publicado
 ---
 
