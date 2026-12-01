@@ -78,7 +78,8 @@ export const ETAPAS = {
 export type TipoArticulo = keyof typeof TIPOS_ARTICULO;
 
 /**
- * Navegación transversal por necesidades docentes (segundo nivel, bajo el menú principal).
+ * Necesidades docentes: clasificación temática principal y única visible (entrada «Por necesidad» del menú,
+ * portada, pie de artículos y prompts, filtro de /prompts/). Los `temas` ya no se muestran al lector (01-12-2026).
  * Campo `necesidadesDocentes` en artículos y prompts; páginas en /necesidades/<id>/.
  * No confundir con `necesidad` (pregunta editorial de cada texto) ni con `temas` (agrupaciones SEO).
  * El orden de las claves es el orden en que se muestran. En cada texto, la primera necesidad

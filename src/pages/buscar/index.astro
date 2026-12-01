@@ -26,7 +26,7 @@ import CabeceraPagina from '@/components/CabeceraPagina.astro';
     <p class="meta estado" data-estado aria-live="polite"></p>
     <ol class="resultados" data-resultados></ol>
     <noscript>
-      <p class="aviso">El buscador necesita JavaScript. Puedes navegar por <a href="/temas/">temas</a> o por el <a href="/articulos/">archivo de artículos</a>.</p>
+      <p class="aviso">El buscador necesita JavaScript. Puedes navegar por <a href="/necesidades/">necesidad docente</a> o por el <a href="/articulos/">archivo de artículos</a>.</p>
     </noscript>
   </div>
 </Base>
@@ -84,7 +84,7 @@ import CabeceraPagina from '@/components/CabeceraPagina.astro';
     estado.textContent = consulta
       ? resultados.length
         ? `${resultados.length} resultados para «${consulta}».`
-        : `Sin resultados para «${consulta}». Prueba con otra palabra o explora los temas.`
+        : `Sin resultados para «${consulta}». Prueba con otra palabra o explora las necesidades docentes.`
       : '';
   }
 

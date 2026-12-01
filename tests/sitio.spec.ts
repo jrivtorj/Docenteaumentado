@@ -99,11 +99,11 @@ test.describe('Biblioteca de prompts', () => {
     expect(total).toBeGreaterThanOrEqual(12);
     await expect(page.locator('[data-contador]')).toHaveText(`${total} resultados`);
 
-    await page.selectOption('#filtro-tarea', 'evaluacion');
+    await page.selectOption('#filtro-necesidad', 'evaluacion');
     const trasTarea = await page.locator('#lista-prompts [data-filtrable]:visible').count();
     expect(trasTarea).toBeGreaterThan(0);
     expect(trasTarea).toBeLessThan(total);
-    await expect(page).toHaveURL(/tarea=evaluacion/);
+    await expect(page).toHaveURL(/necesidad=evaluacion/);
 
     await page.selectOption('#filtro-etapa', 'fp');
     await expect(page).toHaveURL(/etapa=fp/);
@@ -230,7 +230,7 @@ test.describe('Formularios', () => {
     await expect(page.getByRole('button', { name: 'Solicitar información' })).toBeEnabled();
     await expect(page.locator('form.solicitud')).toHaveAttribute('action', /^https:\/\/formspree\.io\/f\//);
     await expect(page.locator('form.solicitud input[name="_subject"]')).toHaveValue(/Solicitud de formación/);
-    // Desde la maqueta de navegación (01-12-2026), Formación sale del menú principal y se enlaza desde el pie.
+    // Desde la simplificación de la navegación (01-12-2026), Formación sale del menú principal y se enlaza desde el pie.
     await expect(page.locator('footer.pie a[href="/formacion/"]')).toHaveText('Formación y curso online');
   });
 

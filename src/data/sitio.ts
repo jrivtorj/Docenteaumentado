@@ -18,7 +18,7 @@ export interface EnlaceNav {
 }
 
 /**
- * Menú principal (maqueta de la auditoría de navegación, 01-12-2026): una entrada por la clasificación
+ * Menú principal (auditoría de navegación, 01-12-2026): una entrada por la clasificación
  * principal (necesidades) y cuatro por formato. Opinión, Laboratorio, Desde mi aula y Formación siguen
  * existiendo y se enlazan desde el pie, la portada y las páginas de sección.
  */
