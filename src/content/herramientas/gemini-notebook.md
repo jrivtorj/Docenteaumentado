@@ -41,4 +41,4 @@ Si tuviera que recomendar una sola herramienta a un docente preocupado por la fi
 
 Los materiales que genera (cuestionarios, guías, audios) son buenos borradores, pero heredan cualquier error de interpretación. Revísalos como revisarías el trabajo de un alumno aventajado: con confianza, pero comprobando.
 
-Más contexto en la pieza de actualidad [NotebookLM pasa a llamarse Gemini Notebook](/articulos/notebooklm-pasa-a-llamarse-gemini-notebook/).
+Más contexto en la pieza de actualidad [NotebookLM pasa a llamarse Gemini Notebook](/articulos/notebooklm-pasa-a-llamarse-gemini-notebook/). Si das clase en Canarias, el alumnado lo tiene en su cuenta educativa: lo explico en [Gemini Notebook (NotebookLM) con alumnado en Canarias](/articulos/gemini-notebook-alumnado-canarias/).
