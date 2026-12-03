@@ -110,4 +110,4 @@ La rúbrica que genera la aplicación es un borrador. Antes de usarla con el alu
 
 La pregunta útil no es si la IA puede hacer rúbricas, sino en qué parte del proceso aporta sin quitarnos el control. Mi respuesta, por ahora, es esta: que lea, que proponga y que redacte; que no toque los criterios oficiales y que no decida qué se evalúa.
 
-La herramienta está en pruebas en [rubricas.eldocenteaumentado.com](https://rubricas.eldocenteaumentado.com/). Si eres docente y quieres probarla con una SA tuya, [escríbeme](/contacto/) y te envío un código de acceso.
+La herramienta está en pruebas y todavía no está abierta al público. Si eres docente y quieres probarla con una SA tuya, [escríbeme](/contacto/) y te envío un código de acceso cuando esté disponible.
