@@ -102,7 +102,7 @@ La guía es un documento de orientación, no de evidencia. Afirmaciones como que
 
 ## Para llevar al aula
 
-1. **Antes de usar una herramienta con el grupo**, pregunta en el centro si está autorizada y si figura en el Plan Digital de Centro.
+1. **Antes de usar una herramienta con el grupo**, pregunta en el centro si está autorizada y si figura en el Plan Digital de Centro. Si es NotebookLM, ya viene en la cuenta educativa del alumnado: resumo sus condiciones en [Gemini Notebook (NotebookLM) con alumnado en Canarias](/articulos/gemini-notebook-alumnado-canarias/).
 2. **Pasa la lista de cotejo** con las casillas pedagógicas y de accesibilidad, que son las que dependen de ti.
 3. **Pide la declaración de uso** en las tareas en que se permita la IA. Tienes una versión breve en la actividad 5 de [Cinco actividades de alfabetización en IA](/articulos/alfabetizacion-ia-alumnado-pensamiento-critico/).
 4. **Si preparas instrumentos de evaluación con IA**, ten presente que en Canarias no se pueden ponderar instrumentos ni calcular medias: lo resumo en [Nuevas instrucciones de evaluación en Canarias](/articulos/instrucciones-evaluacion-canarias-2026-27-ia/).
