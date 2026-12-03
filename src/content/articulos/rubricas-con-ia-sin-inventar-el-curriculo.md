@@ -67,14 +67,24 @@ En otras palabras: la herramienta ahorra redacción, no juicio profesional.
 
 ## Un ejemplo real
 
-La SA «Las proporciones numéricas» (Matemáticas, 2.º ESO). La rúbrica oficial de CE2.1 gradúa con expresiones como «con acompañamiento frecuente» o «con plena autonomía». La aplicación las convierte en conductas que se pueden comprobar en la tarea de elegir entre ofertas de un folleto:
+La SA «Las proporciones numéricas» (Matemáticas, 2.º ESO). Al revisar la matriz, antes de generar nada, la aplicación ya señaló varios desajustes de la propia SA: CE3.2 figura en la fundamentación curricular, pero ninguna actividad pide al alumnado plantear variantes de un problema; el apartado de productos está vacío; algunos criterios aparecen en el documento sin ninguna tarea que los evidencie. Esos avisos son, para mí, lo más útil de la herramienta: revelan problemas de la SA antes de llevarla al aula.
+
+![Paso 3 de la aplicación, «Tareas y criterios que evidencian». Arriba, once avisos sobre fondo amarillo; el primero dice que CE3.2 figura en la fundamentación curricular de la SA, pero ninguna tarea pide plantear variantes de un problema; otros señalan que el apartado de productos está vacío, que las pruebas objetivas son demasiado genéricas para vincularlas a criterios y qué criterios quedan sin evidencia asignada. Debajo, el comienzo de la matriz: una fila por tarea, «Identificación de magnitudes proporcionales», con una casilla por criterio, de CE1.1 a CE9.2, y dos de ellas marcadas.](../../assets/articulos/rubricas-ia-matriz-tareas-criterios.png)
+
+Con la matriz validada, la rúbrica oficial de CE2.1 gradúa con expresiones como «con limitaciones», «eficazmente» o «eficientemente». La aplicación las convierte en conductas que se pueden comprobar en la tarea de elegir entre ofertas de un folleto:
 
 - *Insuficiente:* «Calcula el precio final de una o dos ofertas, pero no las lleva a una misma unidad de comparación, como el precio por kilo o por unidad. Elige por el precio total o por el porcentaje de descuento más alto, sin cálculos que lo sostengan. […]»
 - *Sobresaliente:* «Calcula y compara todas las opciones, incluidas ofertas de distinto tipo, como 3×2, segunda unidad al 50 % o porcentaje directo. Justifica la elección y señala en qué condiciones cambiaría la opción más ventajosa, por ejemplo si no se necesitan todas las unidades. Comprueba la validez por otro camino y detecta ofertas engañosas, como dos descuentos sucesivos que no se suman.»
 
-En cada fila, la aplicación explica también en qué se aparta de la rúbrica de referencia. En CE2.1, el criterio incluye afrontar la controversia moral, pero ninguna tarea de esta SA permite evidenciarlo, así que la rúbrica deja fuera esa parte y lo dice. No significa que deje de evaluarse: habrá que recogerlo en otra SA.
+En cada fila, la aplicación explica también en qué se aparta de la rúbrica de referencia. En CE2.1, la rúbrica oficial menciona la controversia moral, que las tareas de esta SA apenas permiten evidenciar, y la fila lo dice en lugar de forzar un descriptor. No significa que deje de evaluarse: habrá que recogerlo en otra SA.
 
-En la misma SA avisó de que CE3.2 figura en la fundamentación curricular, pero ninguna actividad pide al alumnado plantear variantes de un problema. Y dejó fuera de la rúbrica los criterios que no tenían ninguna tarea que los evidenciara. Esos avisos son, para mí, lo más útil de la herramienta: revelan desajustes de la propia SA antes de llevarla al aula.
+![Fila de CE2.1 en la rúbrica generada. A la izquierda, el texto oficial del criterio («Seleccionar las soluciones óptimas de un problema comprobando, interpretando y reflexionando sobre su validez…»), seguido de las dimensiones, las tareas, el instrumento y el comienzo de la relación con la rúbrica de referencia. A la derecha, cuatro columnas de colores con los descriptores de Insuficiente, Suficiente-Bien, Notable y Sobresaliente para la tarea de comparar ofertas de compra. El descriptor de Suficiente-Bien termina con «un descuento rebaja el precio y el IVA lo aumenta».](../../assets/articulos/rubricas-ia-fila-ce21.png)
+
+Al final, la aplicación reúne sus observaciones para el docente: criterios que se han quedado fuera por no tener ninguna tarea marcada, criterios que solo se evalúan en parte y cómo evitar evaluar dos veces lo mismo con una misma tarea.
+
+![Bloque «Observaciones para el docente» al final de la rúbrica. Diez avisos sobre fondo amarillo; entre ellos: criterios que no se incluyen por no tener ninguna tarea marcada, criterios que la fundamentación de la SA no recoge, criterios que solo pueden evaluarse en parte, una tarea que se usa para tres criterios y cómo evitar evaluar dos veces lo mismo, y una pauta para separar Suficiente de Bien según el desempeño se muestre con apoyos o con autonomía. Debajo, los botones para descargar Word, CSV y guardar o abrir el proyecto.](../../assets/articulos/rubricas-ia-observaciones.png)
+
+El último aviso responde a lo que comento más abajo sobre los niveles: la rúbrica oficial agrupa Suficiente y Bien, y la aplicación propone un criterio para separarlos al calificar.
 
 ## Por qué encaja con la LOMLOE y el currículo canario
 
@@ -92,7 +102,7 @@ Lo que la normativa no resuelve, y la herramienta tampoco, es la decisión pedag
 
 Prefiero contarlas antes de que las descubras usando la herramienta:
 
-- **Es un borrador, no una rúbrica terminada.** Si la SA solo enumera productos y no describe tareas, la IA tiene que inferirlas y los descriptores salen más genéricos. La calidad de la entrada condiciona la de la salida. Y conviene leerlo entero: en la rúbrica de este ejemplo escribió «IVA» en lugar de IGIC, un detalle que solo detecta quien conoce el contexto.
+- **Es un borrador, no una rúbrica terminada.** Si la SA solo enumera productos y no describe tareas, la IA tiene que inferirlas y los descriptores salen más genéricos. La calidad de la entrada condiciona la de la salida. Y conviene leerlo entero: en la fila de CE2.1 de la captura escribió «IVA» en lugar de IGIC, un detalle que solo detecta quien conoce el contexto.
 - **Solo Matemáticas de ESO viene precargada.** Para otras materias depende de que el PDF del currículo tenga texto seleccionable. La comprobación literal garantiza que el criterio existe en el documento, pero no que sea del curso correcto: eso lo revisas tú.
 - **Algunos descriptores oficiales se reconstruyeron a mano** porque el documento de origen mezclaba columnas en un salto de página (4.º A: CE5.1 y CE6.2; 3.º: CE2.1 y CE7.1). Conviene cotejarlos con el original.
 - **Los PDF escaneados no se leen.** Hay que pegar el texto.
