@@ -2,6 +2,7 @@
 titulo: "IA y protección de datos en el centro educativo: qué puedes y qué no puedes hacer"
 descripcion: Pautas prácticas para usar IA sin poner en riesgo los datos del alumnado, con el marco del RGPD, la LOPDGDD y el Reglamento europeo de IA.
 fechaPublicacion: 2026-10-12
+fechaActualizacion: 2026-12-03
 autor: jose-david-rivero
 tipo: guia
 evidencia: propuesta
@@ -30,10 +31,11 @@ fuentes:
     editor: Diario Oficial de la Unión Europea
     fecha: 8 de julio de 2026
     consultado: 2026-10-12
-  - titulo: Guía para centros educativos
-    url: https://www.aepd.es/guias/guia-centros-educativos.pdf
+  - titulo: Guía sobre protección de datos personales en el ámbito educativo
+    url: https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf
     editor: Agencia Española de Protección de Datos
-    consultado: 2026-10-12
+    fecha: noviembre de 2026
+    consultado: 2026-12-03
   - titulo: Guía sobre el uso de la inteligencia artificial en el ámbito educativo. Versión 2.0
     url: https://www.libreria.educacion.gob.es/libro/guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo_187146/
     editor: INTEF
@@ -72,7 +74,7 @@ El **Reglamento (UE) 2026/1744**, conocido como «ómnibus digital sobre IA», m
 
 </div>
 
-**Instrucciones de tu administración educativa.** En la práctica, son las que determinan qué herramientas están autorizadas en tu centro, con qué cuentas y para qué fines. La Agencia Española de Protección de Datos tiene además una guía específica para centros educativos. En Canarias, la guía de la Consejería sobre IA establece que los centros usen las aplicaciones y herramientas que la Consejería proporciona y autoriza; la comento en [este artículo](/articulos/guia-canarias-ia-ambito-educativo/).
+**Instrucciones de tu administración educativa.** En la práctica, son las que determinan qué herramientas están autorizadas en tu centro, con qué cuentas y para qué fines. La Agencia Española de Protección de Datos publicó en noviembre de 2026 una [guía para la comunidad educativa](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf) con un apartado propio sobre IA; la resumo en [este artículo](/articulos/guia-aepd-proteccion-datos-ambito-educativo-2026/). En Canarias, la guía de la Consejería sobre IA establece que los centros usen las aplicaciones y herramientas que la Consejería proporciona y autoriza; la comento en [este artículo](/articulos/guia-canarias-ia-ambito-educativo/).
 
 ## Semáforo práctico
 
@@ -86,17 +88,18 @@ El **Reglamento (UE) 2026/1744**, conocido como «ómnibus digital sobre IA», m
 
 - Trabajar con documentos internos del centro (actas, programaciones con información sensible del grupo).
 - Usar producciones del alumnado para obtener propuestas de retroalimentación, incluso anonimizadas: un texto puede identificar a su autor por su contenido.
-- Que el alumnado use herramientas de IA en el aula con sus cuentas.
+- Que el alumnado use herramientas de IA en el aula, siempre con cuentas educativas gestionadas por el centro. La AEPD desaconseja pedir tareas que obliguen al alumnado a crear cuentas personales en servicios externos.
+- Usar la IA para valorar respuestas abiertas o calificar. Según la AEPD, además de una herramienta autorizada, exige una evaluación de impacto previa, informar al alumnado y a las familias y una supervisión humana real de las calificaciones: no basta con aceptar lo que propone la herramienta.
 
 ### Rojo: no lo hagas
 
-- Introducir nombres, calificaciones, informes psicopedagógicos, diagnósticos, datos de salud o situación familiar en herramientas no autorizadas.
+- Introducir nombres, calificaciones, informes psicopedagógicos, diagnósticos, datos de salud o situación familiar en herramientas no autorizadas. La AEPD aclara que esto **incluye tu cuenta personal** de cualquier asistente.
 - Subir fotografías, audios o vídeos del alumnado.
 - Usar la IA para tomar o automatizar decisiones de evaluación, promoción o admisión. Además de los riesgos de protección de datos, ese tipo de uso entra en el terreno que el Reglamento de IA considera de alto riesgo.
 
 ## Anonimizar no es tan fácil como borrar el nombre
 
-Sustituir «Laura» por «Estudiante A» no siempre basta. Un informe que menciona una circunstancia familiar concreta, un diagnóstico poco frecuente o un hecho conocido en el centro puede permitir identificar a la persona. La regla prudente es **describir la necesidad pedagógica, no a la persona**:
+Sustituir «Laura» por «Estudiante A» no siempre basta. La guía de la AEPD de 2026 lo dice expresamente: la información sigue siendo personal mientras se pueda saber de quién es, por un número de lista, por el orden de entrega, por la letra o por lo que cuenta el propio texto. Un informe que menciona una circunstancia familiar concreta, un diagnóstico poco frecuente o un hecho conocido en el centro puede permitir identificar a la persona. La regla prudente es **describir la necesidad pedagógica, no a la persona**:
 
 - En lugar de: «Laura, que tiene TDAH y cuyos padres se están separando, no termina las tareas».
 - Mejor: «Necesito estrategias para ayudar a estudiantes de 2.º ESO que tienen dificultades para mantener la atención en tareas largas».
