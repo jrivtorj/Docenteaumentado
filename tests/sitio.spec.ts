@@ -233,6 +233,19 @@ test.describe('Formularios', () => {
     await expect(page.locator('footer.pie a[href="/formacion/"]')).toHaveText('Formación y curso online');
   });
 
+  test('la portada destaca el curso en la cabecera, rotulado como de pago y sin precio', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const tarjeta = page.locator('.hero aside.curso-dest');
+    await expect(tarjeta).toBeInViewport();
+    await expect(tarjeta).toContainText('de pago');
+    await expect(tarjeta).toContainText('No homologado');
+    await expect(tarjeta).not.toContainText('€');
+    await expect(tarjeta.getByRole('link', { name: /Prueba gratis/ })).toHaveAttribute('href', /^https:\/\/curso\.eldocenteaumentado\.com\//);
+    await expect(tarjeta.getByRole('link', { name: /Qué incluye/ })).toHaveAttribute('href', '/formacion/#curso-online');
+    await expect(page.locator('.curso-dest')).toHaveCount(1);
+  });
+
   test('la propuesta de colaboración está activa, lleva asunto propio y se enlaza desde el pie y la privacidad', async ({ page }) => {
     await page.goto('/colabora/');
     await expect(page.getByRole('button', { name: 'Quiero colaborar' })).toBeEnabled();

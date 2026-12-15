@@ -2,9 +2,9 @@
 import Base from '@/layouts/Base.astro';
 import TarjetaArticulo from '@/components/TarjetaArticulo.astro';
 import TarjetasNecesidades from '@/components/TarjetasNecesidades.astro';
+import CursoDestacado from '@/components/CursoDestacado.astro';
 import { getEntry } from 'astro:content';
-import { CURSO, SITIO, cursoEnPreventa } from '@/data/sitio';
-import { fechaLarga } from '@/utils/fechas';
+import { SITIO } from '@/data/sitio';
 import { getArticulos, tiempoLectura } from '@/utils/contenido';
 import { organizacionYSitio } from '@/utils/jsonld';
 
@@ -32,12 +32,12 @@ const pasos = await Promise.all(
 ).then((l) => l.filter(Boolean) as { accion: string; titulo: string; href: string; meta: string }[]);
 const recientes = todos.filter((a) => !RUTA.some((r) => r.id === a.id)).slice(0, 3);
 const autor = await getEntry('autores', SITIO.autorPrincipal);
-const preventa = cursoEnPreventa();
 ---
 
 <Base titulo={SITIO.nombre} descripcion={SITIO.descripcion} jsonLd={[organizacionYSitio(Astro.site!)]}>
   <section class="hero">
-    <div class="contenedor">
+    <div class="contenedor hero__rejilla">
+     <div>
       <p class="antetitulo">IA para profesorado de Secundaria, Bachillerato y FP</p>
       <h1 class="hero__titulo">
         La inteligencia artificial no sustituye al docente. <span>Amplía lo que un buen docente puede hacer.</span>
@@ -50,6 +50,8 @@ const preventa = cursoEnPreventa();
         <a class="boton" href="#empieza">Empieza aquí</a>
         <a class="boton boton--secundario" href="#necesidades">Busco algo concreto</a>
       </div>
+     </div>
+     <CursoDestacado />
     </div>
   </section>
 
@@ -114,26 +116,6 @@ const preventa = cursoEnPreventa();
     )
   }
 
-  <section class="seccion seccion--suave" aria-labelledby="t-curso">
-    <div class="contenedor">
-     <div class="curso">
-      <div>
-        <p class="antetitulo">Curso online · producto propio de pago</p>
-        <h2 id="t-curso">{CURSO.nombre}</h2>
-      </div>
-      <div class="pila">
-        <p>
-          {CURSO.resumen} Los módulos 0 y 1 son gratuitos; del 2 al 6, de pago.
-          {preventa ? ` La venta abre el ${fechaLarga(CURSO.apertura)}.` : ''} No es una formación homologada.
-        </p>
-        <p>
-          <a class="enlace-flecha" href="/formacion/#curso-online">Qué incluye y cómo se hace</a>
-        </p>
-      </div>
-     </div>
-    </div>
-  </section>
-
   <section class="seccion proyecto" aria-labelledby="t-proyecto">
     <div class="contenedor proyecto__rejilla">
       <div>
@@ -193,23 +175,6 @@ const preventa = cursoEnPreventa();
   }
   .ruta__nota {
     margin-top: var(--e-5);
-  }
-  .curso {
-    display: grid;
-    gap: var(--e-4);
-    border: 1px solid var(--c-borde);
-    border-radius: var(--radio);
-    padding: var(--e-5);
-  }
-  @media (min-width: 64rem) {
-    .curso {
-      grid-template-columns: 1fr 1.7fr;
-      align-items: center;
-      gap: var(--e-6);
-    }
-  }
-  .curso h2 {
-    margin-top: var(--e-2);
   }
   .hero {
     padding-block: var(--e-7) var(--e-7);
