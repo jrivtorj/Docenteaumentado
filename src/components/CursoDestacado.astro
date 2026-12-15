@@ -1,0 +1,72 @@
+---
+/**
+ * Curso propio destacado en la portada (15-12-2026).
+ * Siempre rotulado como producto propio de pago y no homologado; sin precio (lo da la web del curso).
+ */
+import { CURSO, cursoEnPreventa } from '@/data/sitio';
+import { fechaLarga } from '@/utils/fechas';
+
+const preventa = cursoEnPreventa();
+---
+
+<aside class="curso-dest" aria-labelledby="t-curso-dest">
+  <div class="curso-dest__cab">
+    <p class="antetitulo">Curso online del autor · de pago</p>
+    <h2 id="t-curso-dest">{CURSO.nombre}</h2>
+  </div>
+  <div class="curso-dest__cuerpo">
+  <p class="curso-dest__texto">
+    {CURSO.resumen}
+  </p>
+  <p class="curso-dest__datos">
+    <span><strong>Módulos 0 y 1 gratis;</strong> del 2 al 6, de pago.</span>
+    {preventa ? <span>Venta desde el {fechaLarga(CURSO.apertura)}.</span> : null}
+    <span>No homologado.</span>
+  </p>
+  </div>
+  <div class="curso-dest__acciones">
+    <a class="boton" href={CURSO.url}>Prueba gratis los módulos 0 y 1</a>
+    <a class="enlace-flecha" href="/formacion/#curso-online">Qué incluye</a>
+  </div>
+</aside>
+
+<style>
+  .curso-dest {
+    display: grid;
+    gap: var(--e-3);
+    padding: var(--e-5);
+    border: 1px solid var(--c-borde);
+    border-top: 3px solid var(--c-acento);
+    border-radius: var(--radio);
+    background: var(--c-superficie);
+    align-content: start;
+  }
+  .curso-dest h2 {
+    font-size: var(--t-xl);
+    line-height: 1.25;
+  }
+  .curso-dest__texto {
+    font-size: var(--t-sm);
+    color: var(--c-texto-2);
+  }
+  .curso-dest__datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-3);
+    font-size: var(--t-sm);
+  }
+  .curso-dest__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3) var(--e-5);
+    margin-top: var(--e-2);
+  }
+  .curso-dest__cab h2 {
+    margin-top: var(--e-2);
+  }
+  .curso-dest__cuerpo {
+    display: grid;
+    gap: var(--e-3);
+  }
+</style>

@@ -101,7 +101,7 @@ export const CURSO = {
     { nombre: 'Módulo 5 · Tu asistente', acceso: 'de pago' },
     { nombre: 'Módulo 6 · Revisar lo que produce la IA', acceso: 'de pago' },
   ],
-  comprobado: new Date('2026-11-21'),
+  comprobado: new Date('2026-12-15'),
 } as const;
 
 /** true si la build se hace antes de que abra la venta del curso. */
