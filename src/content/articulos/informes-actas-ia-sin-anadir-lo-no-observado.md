@@ -37,7 +37,7 @@ fuentes:
 
 Un informe de tutoría, el resumen de una sesión de evaluación o el acta de una reunión de departamento parecen la tarea perfecta para la IA: textos formales, repetitivos y con poco margen creativo. El problema no está en la ortografía ni en el tono, que la IA resuelve bien. Está en algo más difícil de ver: **al redactar, la IA añade valoraciones que no estaban en tus datos y las presenta con apariencia objetiva**.
 
-La idea la tomo de *Escritura funcional más allá de la IA*, un [curso autodirigido de 25 horas](https://www3.gobiernodecanarias.org/medusa/ecoescuela/perfeccionamiento/cursos-autodirigidos/) de la Consejería de Educación de Canarias para el profesorado, ofertado en la convocatoria de noviembre-diciembre de 2026. El curso la resume en una frase que merece quedarse: un texto bien redactado no es necesariamente un texto objetivo. Esta guía la desarrolla con ejemplos, un procedimiento y una lista de revisión.
+La idea la tomo de *Escritura funcional más allá de la IA*, un [curso autodirigido de 25 horas](https://www3.gobiernodecanarias.org/medusa/ecoescuela/perfeccionamiento/cursos-autodirigidos/) de la Consejería de Educación de Canarias para el profesorado (bloque «Competencias»), ofertado en la convocatoria de noviembre-diciembre de 2026. El curso la resume en una frase que merece quedarse: un texto bien redactado no es necesariamente un texto objetivo. Esta guía la desarrolla con ejemplos, un procedimiento y una lista de revisión.
 
 <div class="nota nota--clave">
 
