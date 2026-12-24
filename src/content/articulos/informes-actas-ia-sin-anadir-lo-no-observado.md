@@ -64,7 +64,7 @@ Esto deja fuera la mayor parte de lo que se suele imaginar («le paso mis notas 
 
 <div class="nota nota--opinion">
 
-Hay una tensión que conviene nombrar. El propio curso afirma que la IA puede facilitar «considerablemente» la elaboración de actas e informes, mientras que los principios de la misma Consejería prohíben introducir cualquier dato personal. Las dos cosas solo encajan si la IA trabaja sobre la forma (plantillas, formulaciones, estilo) y nunca sobre el caso real. En las páginas del curso que he podido leer esa frontera no se explica; quizá lo haga en apartados que no he consultado. Mientras tu administración no autorice una herramienta concreta para estos documentos, esa es la lectura prudente.
+Hay una tensión que conviene nombrar. El propio curso afirma que la IA puede facilitar «considerablemente» la elaboración de actas e informes, mientras que los principios de la misma Consejería prohíben introducir cualquier dato personal. Las dos cosas solo encajan si la IA trabaja sobre la forma (plantillas, formulaciones, estilo) y nunca sobre el caso real. Mientras tu administración no autorice una herramienta concreta para estos documentos, esa es la lectura prudente.
 
 </div>
 
