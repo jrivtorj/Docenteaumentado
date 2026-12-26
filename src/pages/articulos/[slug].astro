@@ -8,6 +8,7 @@ import CajaAutor from '@/components/CajaAutor.astro';
 import TarjetaArticulo from '@/components/TarjetaArticulo.astro';
 import TarjetaPrompt from '@/components/TarjetaPrompt.astro';
 import AvisoCurso from '@/components/AvisoCurso.astro';
+import { SITIO } from '@/data/sitio';
 import { TIPOS_ARTICULO, NIVELES_EVIDENCIA } from '@/data/taxonomias';
 import { NECESIDADES_DOCENTES } from '@/data/taxonomias';
 import { getArticulos, getPrompts, relacionados, tiempoLectura, urlArticulo, urlNecesidad, type Articulo } from '@/utils/contenido';
@@ -40,8 +41,10 @@ const seccion = {
 const vecinos = relacionados(articulo, todos);
 const prompts = (await getPrompts()).filter((p) => p.data.relacionados.some((r) => r.id === articulo.id)).slice(0, 3);
 const ruta = urlArticulo(articulo);
-// El enlace al curso solo va en contenidos prácticos: nunca en actualidad ni en opinión.
-const conCurso = ['guia', 'tutorial', 'laboratorio', 'experiencia'].includes(data.tipo);
+// El enlace al curso solo va en contenidos prácticos del autor principal: nunca en actualidad ni en opinión,
+// ni en textos firmados por personas colaboradoras (el curso es un producto propio de pago).
+const conCurso =
+  ['guia', 'tutorial', 'laboratorio', 'experiencia'].includes(data.tipo) && autor.id === SITIO.autorPrincipal;
 const tipoSchema = data.tipo === 'opinion' ? 'OpinionNewsArticle' : data.tipo === 'tutorial' ? 'TechArticle' : 'Article';
 ---
 
