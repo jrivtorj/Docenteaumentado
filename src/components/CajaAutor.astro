@@ -8,7 +8,7 @@ const { nombre, titulacion } = autor.data;
 const nombreVisible = titulacion ? `${nombre} (${titulacion})` : nombre;
 ---
 
-<aside class="autor" aria-label="Sobre el autor">
+<aside class="autor" aria-label="Autoría">
   <p class="antetitulo">Escrito por</p>
   <p class="autor__nombre">
     {autor.data.url ? <a href={autor.data.url}>{nombreVisible}</a> : nombreVisible}

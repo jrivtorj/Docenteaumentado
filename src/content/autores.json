@@ -8,5 +8,15 @@
     "bio": "Profesor de Secundaria en Canarias, con experiencia en ESO, Bachillerato y Formación Profesional. Trabaja en innovación educativa, didáctica de las matemáticas y las ciencias y uso pedagógico de herramientas digitales.",
     "url": "/sobre-el-autor/",
     "sameAs": []
+  },
+  {
+    "id": "laura-hernandez-javier",
+    "nombre": "Laura Hernández Javier",
+    "cargo": "Profesora del Ámbito Científico-Tecnológico de ESPA, CEPA Puerto de la Cruz",
+    "bio": "Actualmente es profesora del Ámbito Científico-Tecnológico en Educación Secundaria para Personas Adultas (ESPA) en el CEPA Puerto de la Cruz. Explora la integración sistemática de herramientas de inteligencia artificial en la práctica docente diaria para facilitar el aprendizaje autónomo del alumnado adulto.",
+    "url": "https://laurahernand.wordpress.com/",
+    "sameAs": [
+      "https://laurahernand.wordpress.com/"
+    ]
   }
 ]
